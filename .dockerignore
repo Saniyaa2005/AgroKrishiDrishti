@@ -1,0 +1,17 @@
+.venv/
+.venv311/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+cleaned_dataset_v1/
+dataset/
+datasets/
+data/
+video/
+facial_images/
+video_analysis_output/
+*.csv
+*.log
+.env
+.git/

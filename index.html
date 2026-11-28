@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AgroKrishiDrishti | AI Plant Health</title>
+
+<style>
+:root {
+    --green: #16834a;
+    --dark: #123c2b;
+    --light: #f2f8f2;
+    --muted: #718078;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: #20372b;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.brand {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.hero h1 {
+    color: var(--dark);
+    font-size: clamp(28px, 5vw, 42px);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+}
+
+.panel {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #173c2510;
+}
+
+.upload-area {
+    border: 2px dashed #9cc9aa;
+    border-radius: 14px;
+    padding: 35px 15px;
+    text-align: center;
+    background: #f8fcf8;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    background: #eff8ef;
+}
+
+.upload-area h3 {
+    color: var(--dark);
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input[type=file] {
+    display: none;
+}
+
+#preview {
+    display: none;
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 22px 0 8px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5e2d7;
+    border-radius: 9px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 22px;
+    background: var(--green);
+    color: white;
+}
+
+.primary:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #eaf4ec;
+    color: var(--dark);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.actions button {
+    flex: 1;
+}
+
+#message {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#results {
+    display: none;
+    margin-top: 25px;
+    border-top: 1px solid #e5eee6;
+    padding-top: 22px;
+}
+
+.result-main {
+    background: #eff8ef;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.result-main h2 {
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.confidence {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.ion-row {
+    margin-top: 16px;
+}
+
+.prediction-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.bar {
+    height: 9px;
+    background: #e5eee6;
+    border-radius: 20px;
+    margin-top: 7px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--green);
+}
+
+.crop-info {
+    background: #f8fcf8;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+/* Disease information section */
+.disease-info-section {
+    margin-top: 30px;
+}
+
+.disease-info-card {
+    background: #f8fcf8;
+    border: 1px solid #dcebdd;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 15px;
+}
+
+.disease-info-card h3 {
+    color: var(--dark);
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+.disease-info-card h3:first-child {
+    margin-top: 0;
+}
+
+.disease-info-card p,
+.disease-info-card li {
+    line-height: 1.7;
+}
+
+.disease-info-card ul {
+    padding-left: 22px;
+}
+
+.disease-info-card li {
+    margin-bottom: 7px;
+}
+
+.scientific-name {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.info-note {
+    background: #fff8e7;
+    border-left: 4px solid #d69b2d;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 20px;
+}
+
+.chemical-guidance {
+    background: #f0f6f0;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+#diseaseInfo {
+    display: none;
+}
+
+.gradcam-section {
+    margin-top: 30px;
+}
+
+.gradcam-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.image-card {
+    background: #f8fcf8;
+    border: 1px solid #e5eee6;
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.image-card h3 {
+    font-size: 16px;
+    color: var(--dark);
+}
+
+.image-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    border-radius: 9px;
+    background: white;
+}
+
+.explanation {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .gradcam-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .disease-info-card {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">🌱 AgroKrishi<span>Drishti</span></div>
+    <div class="status">● AI Prediction System</div>
+</header>
+
+<section class="hero">
+    <h1>Smart Plant Disease Detection</h1>
+    <p>Upload a leaf image and let AI identify possible crop diseases.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+
+    <h2>Analyze Your Plant</h2>
+
+    <p style="color:#718078">
+        Upload a clear leaf image in JPG, PNG or WEBP format.
+    </p>
+
+    <label class="upload-area" for="imageInput">
+        <div style="font-size:38px">📷</div>
+        <h3>Upload Leaf Image</h3>
+        <p>Click here to browse your device</p>
+        <p>Maximum image size: 10 MB</p>
+    </label>
+
+    <input type="file"
+           id="imageInput"
+           accept="image/jpeg,image/png,image/webp">
+
+    <img id="preview" alt="Original leaf preview">
+
+    <label for="cropSelect">Select Crop</label>
+
+    <select id="cropSelect">
+        <option value="">Auto-detect crop (recommended)</option>
+        <option value="Bell_Pepper">Bell Pepper</option>
+        <option value="Grapes">Grapes</option>
+        <option value="Paddy">Paddy</option>
+        <option value="Potato">Potato</option>
+        <option value="Tomato">Tomato</option>
+    </select>
+
+    <button class="primary" id="analyzeBtn" disabled>
+        Analyze Leaf Image
+    </button>
+
+    <div class="actions">
+        <button class="secondary" id="clearBtn">
+            Clear Image
+        </button>
+    </div>
+
+    <div id="message">
+        Please upload a leaf image to begin.
+    </div>
+
+    <section id="results">
+
+        <h2>Prediction Results</h2>
+
+        <div class="result-main">
+
+            <p>Predicted disease</p>
+
+            <h2 id="diseaseName"></h2>
+
+            <div class="confidence" id="confidence"></div>
+
+            <p>Model confidence</p>
+
+        </div>
+
+        <div class="crop-info">
+            <strong>Identified crop:</strong>
+            <span id="cropName"></span>
+        </div>
+
+        <h3>Top 3 Predictions</h3>
+
+        <div id="top3"></div>
+
+        <!-- Disease Information and Management -->
+        <section id="diseaseInfo" class="disease-info-section">
+
+            <h2>🌿 Disease Information & Management</h2>
+
+            <div class="disease-info-card">
+
+                <h3 id="infoDiseaseName">Disease Details</h3>
+
+                <p id="infoScientificName"
+                   class="scientific-name"></p>
+
+                <p id="infoDescription"></p>
+
+                <h3>🔍 Symptoms</h3>
+                <ul id="infoSymptoms"></ul>
+
+                <h3>⚠️ Possible Causes</h3>
+                <ul id="infoCauses"></ul>
+
+                <h3>🛡️ Prevention</h3>
+                <ul id="infoPrevention"></ul>
+
+                <h3>🌱 Management</h3>
+                <ul id="infoManagement"></ul>
+
+                <h3>🍃 Organic Control</h3>
+                <ul id="infoOrganic"></ul>
+
+                <h3>🧪 Chemical Control</h3>
+
+                <p id="infoChemical"
+                   class="chemical-guidance"></p>
+
+                <p id="infoImportantNote"
+                   class="info-note"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Grad-CAM visualization -->
+        <section class="gradcam-section">
+
+            <h2>AI Explainability – Grad-CAM</h2>
+
+            <p class="explanation">
+                Grad-CAM highlights image regions that contributed
+                to the model's selected disease prediction.
+            </p>
+
+            <div class="gradcam-grid">
+
+                <div class="image-card">
+
+                    <h3>Original Leaf Image</h3>
+
+                    <img id="originalResult"
+                         alt="Original uploaded leaf">
+
+                </div>
+
+                <div class="image-card">
+
+                    <h3>Grad-CAM Heatmap Overlay</h3>
+
+                    <img id="gradcamResult"
+                         alt="Grad-CAM heatmap overlay">
+
+                </div>
+
+            </div>
+
+            <p class="explanation">
+                Red and yellow regions indicate stronger model
+                activation for the selected prediction. This is
+                an AI explanation, not a confirmed disease-location
+                or severity measurement.
+            </p>
+
+        </section>
+
+    </section>
+
+</section>
+
+</main>
+
+<footer>
+    AgroKrishiDrishti · AI-powered multi-crop disease detection
+</footer>
+
+<script>
+
+const API_URL = "http://127.0.0.1:8001";
+
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const clearBtn = document.getElementById("clearBtn");
+const message = document.getElementById("message");
+const results = document.getElementById("results");
+const diseaseInfoSection = document.getElementById("diseaseInfo");
+
+let selectedFile = null;
+let previewUrl = null;
+
+
+// Display a list safely using textContent
+function displayList(elementId, items) {
+
+    const list = document.getElementById(elementId);
+
+    list.replaceChildren();
+
+    if (!Array.isArray(items) || items.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Information not available.";
+        list.appendChild(li);
+        return;
+    }
+
+    items.forEach(item => {
+
+        const li = document.createElement("li");
+        li.textContent = item;
+
+        list.appendChild(li);
+
+    });
+}
+
+
+// Clear all disease-information fields so old results can never remain visible.
+function clearDiseaseInformation() {
+
+    document.getElementById("infoDiseaseName").textContent =
+        "Disease Details";
+
+    document.getElementById("infoScientificName").textContent = "";
+    document.getElementById("infoDescription").textContent = "";
+
+    displayList("infoSymptoms", []);
+    displayList("infoCauses", []);
+    displayList("infoPrevention", []);
+    displayList("infoManagement", []);
+    displayList("infoOrganic", []);
+
+    document.getElementById("infoChemical").textContent = "";
+    document.getElementById("infoImportantNote").textContent = "";
+
+}
+
+
+// Load disease information from FastAPI
+async function loadDiseaseInformation(className) {
+
+    // Hide and clear previous information before every new lookup.
+    diseaseInfoSection.style.display = "none";
+    clearDiseaseInformation();
+
+    try {
+
+        const response = await fetch(
+            `${API_URL}/disease-info/${encodeURIComponent(className)}`
+        );
+
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch (parseError) {
+            data = {};
+        }
+
+        if (!response.ok) {
+
+            document.getElementById("infoDiseaseName").textContent =
+                "Detailed information not available";
+
+            document.getElementById("infoDescription").textContent =
+                data.detail ||
+                "Disease information for this predicted class has not been added yet.";
+
+            diseaseInfoSection.style.display = "block";
+
+            return;
+        }
+
+        const info = data;
+
+        // Disease name
+        document.getElementById("infoDiseaseName").textContent =
+            `${info.crop || "Crop"} - ${info.disease || "Disease"}`;
+
+        // Scientific name
+        document.getElementById("infoScientificName").textContent =
+            info.scientific_name
+                ? `Scientific name: ${info.scientific_name}`
+                : "";
+
+        // Description
+        document.getElementById("infoDescription").textContent =
+            info.description || "Description not available.";
+
+        // Symptoms
+        displayList("infoSymptoms", info.symptoms);
+
+        // Possible causes
+        displayList("infoCauses", info.possible_causes);
+
+        // Prevention
+        displayList("infoPrevention", info.prevention);
+
+        // Management
+        displayList("infoManagement", info.management);
+
+        // Organic control
+        displayList("infoOrganic", info.organic_control);
+
+        // Chemical control
+        document.getElementById("infoChemical").textContent =
+            info.chemical_control || "Information not available.";
+
+        // Important note
+        document.getElementById("infoImportantNote").textContent =
+            info.important_note || "";
+
+        diseaseInfoSection.style.display = "block";
+
+    } catch (error) {
+
+        console.error("Disease information error:", error);
+
+        clearDiseaseInformation();
+
+        document.getElementById("infoDiseaseName").textContent =
+            "Disease information unavailable";
+
+        document.getElementById("infoDescription").textContent =
+            "Could not connect to the disease information service.";
+
+        diseaseInfoSection.style.display = "block";
+
+    }
+}
+
+
+// Image selection
+imageInput.addEventListener("change", () => {
+
+    const file = imageInput.files[0];
+
+    results.style.display = "none";
+    diseaseInfoSection.style.display = "none";
+    clearDiseaseInformation();
+
+    selectedFile = null;
+    analyzeBtn.disabled = true;
+
+    if (!file) return;
+
+    const allowed = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowed.includes(file.type)) {
+
+        message.textContent =
+            "Please select a JPG, PNG or WEBP image.";
+
+        imageInput.value = "";
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+
+        message.textContent =
+            "Image must be smaller than 10 MB.";
+
+        imageInput.value = "";
+        return;
+    }
+
+    selectedFile = file;
+
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+    }
+
+    previewUrl = URL.createObjectURL(file);
+
+    preview.src = previewUrl;
+    preview.style.display = "block";
+
+    message.textContent = "Image ready for analysis.";
+
+    analyzeBtn.disabled = false;
+
+});
+
+
+// Analyze leaf image
+analyzeBtn.addEventListener("click", async () => {
+
+    if (!selectedFile) return;
+
+    analyzeBtn.disabled = true;
+
+    message.textContent =
+        "Analyzing leaf image and generating Grad-CAM... Please wait.";
+
+    results.style.display = "none";
+    diseaseInfoSection.style.display = "none";
+
+    try {
+
+        const formData = new FormData();
+
+        formData.append("file", selectedFile);
+
+        // Send the selected crop to the backend.
+        // An empty value means automatic crop detection.
+        formData.append(
+            "selected_crop",
+            document.getElementById("cropSelect").value
+        );
+
+        // Call Grad-CAM prediction endpoint
+        const response = await fetch(
+            `${API_URL}/predict_gradcam`,
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.detail || "Prediction failed."
+            );
+
+        }
+
+        if (
+            !data.success ||
+            !Array.isArray(data.top3) ||
+            !data.gradcam_image ||
+            !data.prediction
+        ) {
+
+            throw new Error(
+                "Invalid Grad-CAM response."
+            );
+
+        }
+
+        // Format predicted disease name
+        const formattedDisease = data.prediction
+            .replaceAll("___", " - ")
+            .replaceAll("_", " ");
+
+        document.getElementById("diseaseName").textContent =
+            formattedDisease;
+
+        // Display confidence
+        document.getElementById("confidence").textContent =
+            Number(data.confidence).toFixed(2) + "%";
+
+        // Identify crop from prediction
+        const detectedCrop = data.prediction.split("___")[0];
+
+        const cropDisplay = {
+            "Bell_Pepper": "Bell Pepper",
+            "Grapes": "Grapes",
+            "Paddy": "Paddy",
+            "Potato": "Potato",
+            "Tomato": "Tomato"
+        };
+
+        document.getElementById("cropName").textContent =
+            cropDisplay[detectedCrop] || detectedCrop;
+
+        // Compare selected crop with AI prediction
+        const selectedCrop =
+            document.getElementById("cropSelect").value;
+
+        if (
+            selectedCrop &&
+            selectedCrop !== detectedCrop
+        ) {
+
+            message.textContent =
+                "Note: The AI prediction differs from your selected crop. Showing the model's prediction.";
+
+        } else {
+
+            message.textContent =
+                "Analysis and Grad-CAM completed successfully.";
+
+        }
+
+        // Display top 3 predictions
+        const top3 = document.getElementById("top3");
+
+        top3.replaceChildren();
+
+        data.top3.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "prediction-row";
+
+            const label = document.createElement("div");
+            label.className = "prediction-label";
+
+            const name = document.createElement("span");
+
+            name.textContent = item.class_name
+                .replaceAll("___", " - ")
+                .replaceAll("_", " ");
+
+            const score = document.createElement("strong");
+
+            score.textContent =
+                Number(item.confidence).toFixed(2) + "%";
+
+            label.append(name, score);
+
+            const bar = document.createElement("div");
+            bar.className = "bar";
+
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+
+            fill.style.width = Math.max(
+                0,
+                Math.min(100, Number(item.confidence))
+            ) + "%";
+
+            bar.appendChild(fill);
+
+            row.append(label, bar);
+
+            top3.appendChild(row);
+
+        });
+
+        // Display original uploaded image
+        document.getElementById("originalResult").src =
+            previewUrl;
+
+        // Display Grad-CAM overlay
+        document.getElementById("gradcamResult").src =
+            data.gradcam_image;
+
+        // Show prediction results
+        results.style.display = "block";
+
+        // Load disease information using the predicted class
+        await loadDiseaseInformation(data.prediction);
+
+    } catch (error) {
+
+        message.textContent =
+            "Error: " + error.message;
+
+    } finally {
+
+        analyzeBtn.disabled = !selectedFile;
+
+    }
+
+});
+
+
+// Clear uploaded image and results
+clearBtn.addEventListener("click", () => {
+
+    imageInput.value = "";
+
+    selectedFile = null;
+
+    if (previewUrl) {
+
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+
+    }
+
+    preview.removeAttribute("src");
+    preview.style.display = "none";
+
+    document.getElementById("originalResult").removeAttribute("src");
+
+    document.getElementById("gradcamResult").removeAttribute("src");
+
+    results.style.display = "none";
+
+    diseaseInfoSection.style.display = "none";
+    clearDiseaseInformation();
+
+    analyzeBtn.disabled = true;
+
+    message.textContent =
+        "Please upload a leaf image to begin.";
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Python environments
+.venv/
+.venv311/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Datasets and training data
+cleaned_dataset_v1/
+dataset/
+datasets/
+data/
+
+# Generated outputs
+docker_prediction.json
+*.log
+*.csv
+
+# Local backup
+index_local_backup.html
+
+# Git
+.git/
