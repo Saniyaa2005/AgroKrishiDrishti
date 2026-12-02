@@ -6,6 +6,10 @@ from backend.class_mapping import load_class_mapping
 from backend.config import MAX_IMAGE_SIZE_MB, ALLOWED_IMAGE_TYPES
 from backend.model_service import predict_image, predict_gradcam_image
 from backend.disease_info import get_disease_info
+from backend.translations.translation_service import (
+    SUPPORTED_LANGUAGES,
+    translate_disease_info,
+)
 
 
 app = FastAPI(
@@ -130,10 +134,19 @@ async def predict_gradcam(
     finally:
         await file.close()
 
-# Disease information endpoint
+# Multilingual disease information endpoint
 @app.get("/disease-info/{class_name}")
-def disease_information(class_name: str):
-    """Return disease information for a predicted class."""
+def disease_information(class_name: str, language: str = "en"):
+    """Return disease information in the requested language."""
+
+    language = language.lower().strip()
+
+    if language not in SUPPORTED_LANGUAGES:
+        raise HTTPException(
+            status_code=400,
+            detail="Unsupported language. Use a supported language code."
+        )
+
     info = get_disease_info(class_name)
 
     if info is None:
@@ -142,4 +155,17 @@ def disease_information(class_name: str):
             detail=f"Disease information not found for {class_name}"
         )
 
-    return info
+    translated_info = translate_disease_info(
+        info,
+        language,
+        class_name=class_name,
+    )
+
+    return {
+        "success": True,
+        "language": language,
+        "translation_available": (
+            language == "en" or translated_info != info
+        ),
+        **translated_info,
+    }
